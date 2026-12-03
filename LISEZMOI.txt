@@ -1,0 +1,11 @@
+Dossier facultatif.
+
+Par défaut, la bibliothèque de scan html5-qrcode (utilisée sur iPhone et Firefox)
+est téléchargée au premier scan depuis le CDN gratuit unpkg, puis gardée en cache.
+
+Pour ne dépendre d'aucun service extérieur, vous pouvez en placer une copie ici :
+  1. Ouvrez https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js
+  2. Enregistrez la page sous le nom : html5-qrcode.min.js
+  3. Déposez ce fichier dans ce dossier "vendor" (sur GitHub : Add file > Upload files)
+
+L'application utilisera alors automatiquement cette copie locale.
