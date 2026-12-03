@@ -35,7 +35,7 @@ Ne créez rien d'autre : le script créera lui-même tous les onglets.
 
 1. Dans le Google Sheets, menu **Extensions → Apps Script**. Un nouvel onglet s'ouvre.
 2. Vous voyez un fichier `Code.gs` contenant `function myFunction() { }`. **Effacez tout** son contenu.
-3. Ouvrez le fichier `apps-script/Code.gs` de ce projet, **copiez tout** son contenu et **collez-le** dans l'éditeur.
+3. Ouvrez le fichier `Code.gs` de ce projet, **copiez tout** son contenu et **collez-le** dans l'éditeur.
 4. Cliquez sur l'icône **💾 Enregistrer** (ou Ctrl+S / Cmd+S).
 5. En haut, dans la liste déroulante à côté de « Déboguer », choisissez la fonction **`installer`**, puis cliquez sur **▶ Exécuter**.
 6. Google demande une autorisation (c'est normal, le script doit accéder à *votre* Google Sheets et *votre* Drive) :
@@ -70,9 +70,8 @@ Retournez sur l'onglet du Google Sheets : les onglets *Recettes, Ingrédients, M
    - Cochez **Public** (obligatoire pour GitHub Pages gratuit ; **aucune donnée personnelle n'est dans ces fichiers** : vos recettes restent dans votre Google Sheets)
    - Cliquez sur **Create repository**.
 3. Sur la page du dépôt vide, cliquez sur le lien **« uploading an existing file »**.
-4. Décompressez l'archive du projet sur votre ordinateur, ouvrez le dossier `cuisine-familiale`, **sélectionnez tout son contenu** (les dossiers `css`, `js`, `icons`, `docs`, `apps-script`, `vendor` et les fichiers `index.html`, `manifest.webmanifest`, `sw.js`, `README.md`, `.nojekyll`) et **glissez-le** dans la page GitHub.
-   - Glissez le *contenu* du dossier, pas le dossier lui-même : `index.html` doit être à la racine du dépôt.
-   - Le fichier `.nojekyll` est parfois masqué : sous Mac, Cmd+Maj+. l'affiche ; sous Windows, Affichage → Éléments masqués. S'il manque, ce n'est pas bloquant.
+4. Décompressez l'archive, ouvrez le dossier `cuisine-familiale`, **sélectionnez tous les fichiers** qu'il contient et **glissez-les** dans la page GitHub (fonctionne aussi depuis l'iPhone avec « choose your files »).
+   - Tous les fichiers sont au même niveau, sans sous-dossier : `index.html` doit être directement à la racine du dépôt.
 5. En bas, cliquez sur **Commit changes**.
 6. Allez dans **Settings** (onglet du dépôt) → **Pages** (menu de gauche).
    - Source : **Deploy from a branch**
@@ -80,7 +79,7 @@ Retournez sur l'onglet du Google Sheets : les onglets *Recettes, Ingrédients, M
 7. Patientez 1 à 2 minutes puis rafraîchissez : l'adresse apparaît, du type
    **`https://votre-nom.github.io/cuisine/`**
 
-> Alternative : Netlify (gratuit). Sur <https://app.netlify.com/drop>, glissez le dossier `cuisine-familiale` : une adresse est créée immédiatement.
+> Alternative : Netlify (gratuit). Sur <https://app.netlify.com/drop>, glissez le dossier `cuisine-familiale` (depuis un ordinateur) : une adresse est créée immédiatement.
 
 ---
 
@@ -126,7 +125,7 @@ L'application s'ouvre alors en plein écran, avec son icône, comme une applicat
 
 ## Mettre à jour l'application plus tard
 
-- **Fichiers de l'application** : sur GitHub, ouvrez le dépôt → *Add file → Upload files* → glissez les fichiers modifiés → *Commit changes*. Pensez à changer `VERSION` dans `sw.js` (ex. `v1.0.1`) : les téléphones afficheront « Nouvelle version disponible ».
+- **Fichiers de l'application** : sur GitHub, ouvrez le dépôt → *Add file → Upload files* → glissez les fichiers modifiés → *Commit changes*. Déposez les nouveaux fichiers : ceux qui portent le même nom sont remplacés. Pensez à changer `VERSION` dans `sw.js` (ex. `v1.0.1`) : les téléphones afficheront « Nouvelle version disponible ».
 - **Script Apps Script** : collez le nouveau code, enregistrez, puis **Déployer → Gérer les déploiements → ✏️ → Version : Nouvelle version → Déployer**. L'URL ne change pas : rien à refaire sur les téléphones.
 
 ---
@@ -135,6 +134,7 @@ L'application s'ouvre alors en plein écran, avec son icône, comme une applicat
 
 | Symptôme | Solution |
 |---|---|
+| La page s'affiche en texte brut, sans couleurs ni champs | Un fichier manque dans le dépôt GitHub : vérifiez que tous les fichiers de l'archive sont bien à la racine (notamment `app.css` et `app.js`). |
 | « Jeton invalide » | Recopiez le jeton depuis l'onglet *Synchronisation* (cellule B1) ou le menu **🍲 Cuisine familiale → Afficher le jeton** du Google Sheets. |
 | « Réponse inattendue du serveur » | L'URL doit se terminer par `/exec`, et le déploiement doit être en **Qui a accès : Tout le monde**. |
 | « Serveur non installé » | Exécutez à nouveau la fonction `installer` dans Apps Script. |

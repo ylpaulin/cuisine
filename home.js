@@ -1,11 +1,11 @@
 // Accueil : repas du jour, avancement des courses, produits à consommer, suggestions, tableau de bord
 
-import { store, settings } from '../db.js';
-import { REPAS, ZONES } from '../schema.js';
-import { esc, icon, isoDate, formatLongDate, capitalize, formatEuro } from '../utils.js';
-import { photo, emptyState } from '../ui.js';
-import { expiringSoon, stockSuggestions, dashboardStats } from '../insights.js';
-import { donutSVG } from '../nutrition.js';
+import { store, settings } from './db.js';
+import { REPAS, ZONES } from './schema.js';
+import { esc, icon, isoDate, formatLongDate, capitalize, formatEuro } from './utils.js';
+import { photo, emptyState } from './ui.js';
+import { expiringSoon, stockSuggestions, dashboardStats } from './insights.js';
+import { donutSVG } from './nutrition.js';
 
 function draw(el) {
   const user = store.get('utilisateurs', settings.userId);

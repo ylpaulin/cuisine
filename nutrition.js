@@ -1,7 +1,7 @@
 // Référentiel aliments (base intégrée + onglet "Ingrédients" personnalisé),
 // conversion en grammes et calcul nutritionnel des recettes.
 
-import { ALIMENTS, RAYONS, RAYON_MOTS } from './data/aliments.js';
+import { ALIMENTS, RAYONS, RAYON_MOTS } from './aliments.js';
 import { norm, UNITS } from './units.js';
 import { store } from './db.js';
 

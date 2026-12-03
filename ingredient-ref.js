@@ -1,13 +1,13 @@
 // Fiche "Ingrédient" : valeurs nutritionnelles pour 100 g, rayon, poids d'une pièce.
 // Recherche possible dans Open Food Facts. Enregistré dans l'onglet "Ingrédients".
 
-import { store } from '../db.js';
-import { RAYONS } from '../data/aliments.js';
-import { lookup } from '../nutrition.js';
-import { searchProducts, nutriscoreBadge } from '../off.js';
-import { esc, icon, openSheet, toast, num, formData } from '../utils.js';
-import { norm } from '../units.js';
-import { setBusy } from '../ui.js';
+import { store } from './db.js';
+import { RAYONS } from './aliments.js';
+import { lookup } from './nutrition.js';
+import { searchProducts, nutriscoreBadge } from './off.js';
+import { esc, icon, openSheet, toast, num, formData } from './utils.js';
+import { norm } from './units.js';
+import { setBusy } from './ui.js';
 
 const FIELDS = [
   ['kcal', 'Énergie (kcal)'], ['proteines', 'Protéines (g)'], ['glucides', 'Glucides (g)'],

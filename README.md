@@ -18,16 +18,16 @@ Application familiale de recettes, menus, stock et liste de courses.
 
 ## Installation
 
-👉 Suivez le guide pas à pas : [docs/GUIDE-INSTALLATION.md](docs/GUIDE-INSTALLATION.md)
+👉 Suivez le guide pas à pas : [GUIDE-INSTALLATION.md](GUIDE-INSTALLATION.md)
 
 En bref :
-1. Créez un Google Sheets avec le compte familial, collez `apps-script/Code.gs` dans *Extensions → Apps Script*, exécutez `installer`, puis déployez en **Application Web** (Exécuter en tant que : Moi ; Accès : Tout le monde).
-2. Déposez ce dossier sur GitHub et activez **GitHub Pages** (branche `main`, dossier racine).
+1. Créez un Google Sheets avec le compte familial, collez le contenu de `Code.gs` dans *Extensions → Apps Script*, exécutez `installer`, puis déployez en **Application Web** (Exécuter en tant que : Moi ; Accès : Tout le monde).
+2. Déposez tous les fichiers (à plat, sans dossier) sur GitHub et activez **GitHub Pages** (branche `main`, dossier racine).
 3. Ouvrez l'adresse, collez l'URL `/exec` et le jeton, puis installez l'application sur l'écran d'accueil.
 
 ## Documentation technique
 
-[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) : architecture, schéma Google Sheets, protocole de synchronisation, import, scan, calcul nutritionnel.
+[ARCHITECTURE.md](ARCHITECTURE.md) : architecture, schéma Google Sheets, protocole de synchronisation, import, scan, calcul nutritionnel.
 
 ## Essai en local
 

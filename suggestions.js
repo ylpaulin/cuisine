@@ -1,8 +1,8 @@
 // Suggestions intelligentes à partir du stock (objectif : moins de gaspillage)
 
-import { esc, icon } from '../utils.js';
-import { photo, emptyState } from '../ui.js';
-import { stockSuggestions, expiringSoon } from '../insights.js';
+import { esc, icon } from './utils.js';
+import { photo, emptyState } from './ui.js';
+import { stockSuggestions, expiringSoon } from './insights.js';
 
 function draw(el) {
   const { recettes, idees } = stockSuggestions();

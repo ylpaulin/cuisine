@@ -8,21 +8,21 @@
 //
 // Après une modification des fichiers, augmentez VERSION pour forcer la mise à jour.
 
-const VERSION = 'v1.0.0';
+const VERSION = 'v1.0.1';
 const APP_CACHE = 'cuisine-app-' + VERSION;
 const IMG_CACHE = 'cuisine-img-v1';
 const DATA_CACHE = 'cuisine-data-v1';
 const MAX_IMAGES = 400;
 
 const APP_FILES = [
-  './', './index.html', './manifest.webmanifest', './css/app.css',
-  './js/app.js', './js/db.js', './js/sync.js', './js/schema.js', './js/utils.js', './js/ui.js',
-  './js/units.js', './js/parser.js', './js/nutrition.js', './js/off.js', './js/shopping.js',
-  './js/insights.js', './js/scanner.js', './js/data/aliments.js',
-  './js/views/home.js', './js/views/recipes.js', './js/views/planner.js', './js/views/courses.js',
-  './js/views/stock.js', './js/views/product.js', './js/views/suggestions.js', './js/views/history.js',
-  './js/views/settings.js', './js/views/welcome.js', './js/views/ingredient-ref.js',
-  './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon.svg'
+  './', './index.html', './manifest.webmanifest', './app.css',
+  './app.js', './db.js', './sync.js', './schema.js', './utils.js', './ui.js',
+  './units.js', './parser.js', './nutrition.js', './off.js', './shopping.js',
+  './insights.js', './scanner.js', './aliments.js',
+  './home.js', './recipes.js', './planner.js', './courses.js',
+  './stock.js', './product.js', './suggestions.js', './history.js',
+  './settings.js', './welcome.js', './ingredient-ref.js',
+  './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon.svg'
 ];
 
 self.addEventListener('install', event => {

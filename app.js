@@ -4,15 +4,15 @@ import { loadAll, settings, store } from './db.js';
 import { startAutoSync, sync, status, isConfigured } from './sync.js';
 import { bus, icon, toast, debounce } from './utils.js';
 
-import home from './views/home.js';
-import * as recipes from './views/recipes.js';
-import planner from './views/planner.js';
-import courses from './views/courses.js';
-import stockView from './views/stock.js';
-import suggestions from './views/suggestions.js';
-import historyView from './views/history.js';
-import settingsView from './views/settings.js';
-import welcome from './views/welcome.js';
+import home from './home.js';
+import * as recipes from './recipes.js';
+import planner from './planner.js';
+import courses from './courses.js';
+import stockView from './stock.js';
+import suggestions from './suggestions.js';
+import historyView from './history.js';
+import settingsView from './settings.js';
+import welcome from './welcome.js';
 
 const NAV = [
   { id: 'accueil', href: '#/accueil', label: 'Accueil', icon: 'home' },

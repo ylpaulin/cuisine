@@ -1,13 +1,13 @@
 // Produit scanné : fiche Open Food Facts + ajout au stock, à la liste ou à une recette
 
-import { store } from '../db.js';
-import { ZONES } from '../schema.js';
-import { esc, icon, toast, openSheet, formData, num, isoDate } from '../utils.js';
-import { pickRecipe, setBusy } from '../ui.js';
-import { getProduct, nutriscoreBadge } from '../off.js';
-import { lookup } from '../nutrition.js';
-import { parseQtyUnit, UNIT_CHOICES, unitLabel, norm } from '../units.js';
-import { addToList, zoneForRayon } from '../shopping.js';
+import { store } from './db.js';
+import { ZONES } from './schema.js';
+import { esc, icon, toast, openSheet, formData, num, isoDate } from './utils.js';
+import { pickRecipe, setBusy } from './ui.js';
+import { getProduct, nutriscoreBadge } from './off.js';
+import { lookup } from './nutrition.js';
+import { parseQtyUnit, UNIT_CHOICES, unitLabel, norm } from './units.js';
+import { addToList, zoneForRayon } from './shopping.js';
 
 const CAT_RAYON = [
   [/frozen/, 'surgeles'], [/cheeses|yogurts|milks|dairies|butters|eggs|creams/, 'cremerie'],

@@ -1,13 +1,13 @@
 // Liste de courses (optimisée smartphone) : par rayon, cases à cocher, avancement
 
-import { store } from '../db.js';
-import { RAYONS } from '../data/aliments.js';
-import { esc, icon, toast, openSheet, confirmBox, formData, num, capitalize, vibrate } from '../utils.js';
-import { emptyState, actionMenu } from '../ui.js';
-import { parseIngredientLine, formatQty, UNITS, UNIT_CHOICES, unitLabel } from '../units.js';
-import { lookup, rayonInfo } from '../nutrition.js';
-import { finishShopping, listAsText, addToList } from '../shopping.js';
-import { scanBarcode } from '../scanner.js';
+import { store } from './db.js';
+import { RAYONS } from './aliments.js';
+import { esc, icon, toast, openSheet, confirmBox, formData, num, capitalize, vibrate } from './utils.js';
+import { emptyState, actionMenu } from './ui.js';
+import { parseIngredientLine, formatQty, UNITS, UNIT_CHOICES, unitLabel } from './units.js';
+import { lookup, rayonInfo } from './nutrition.js';
+import { finishShopping, listAsText, addToList } from './shopping.js';
+import { scanBarcode } from './scanner.js';
 import { handleScannedCode } from './product.js';
 
 function itemRow(c) {

@@ -23,7 +23,7 @@ function loadScript(src) {
 function loadLib() {
   if (window.Html5Qrcode) return Promise.resolve();
   if (!libPromise) {
-    libPromise = loadScript('./vendor/html5-qrcode.min.js')
+    libPromise = loadScript('./html5-qrcode.min.js')
       .catch(() => loadScript('https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js'))
       .catch(e => { libPromise = null; throw e; });
   }

@@ -1,15 +1,15 @@
 // Stock alimentaire : placard, réfrigérateur, congélateur
 
-import { store } from '../db.js';
-import { ZONES } from '../schema.js';
-import { esc, icon, toast, daysBetween, parseDate, formatShortDate } from '../utils.js';
-import { emptyState, actionMenu } from '../ui.js';
-import { formatQty, norm } from '../units.js';
-import { stockOut, addToList } from '../shopping.js';
-import { lookup } from '../nutrition.js';
-import { scanBarcode } from '../scanner.js';
+import { store } from './db.js';
+import { ZONES } from './schema.js';
+import { esc, icon, toast, daysBetween, parseDate, formatShortDate } from './utils.js';
+import { emptyState, actionMenu } from './ui.js';
+import { formatQty, norm } from './units.js';
+import { stockOut, addToList } from './shopping.js';
+import { lookup } from './nutrition.js';
+import { scanBarcode } from './scanner.js';
 import { handleScannedCode, addToStockDialog } from './product.js';
-import { nutriscoreBadge } from '../off.js';
+import { nutriscoreBadge } from './off.js';
 
 const state = { zone: 'all', q: '' };
 

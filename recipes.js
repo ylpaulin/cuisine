@@ -1,17 +1,17 @@
 // Recettes : liste, fiche détaillée, création / modification, import (URL ou texte)
 
-import { store, settings } from '../db.js';
-import { CATEGORIES, DIFFICULTES, REPAS } from '../schema.js';
+import { store, settings } from './db.js';
+import { CATEGORIES, DIFFICULTES, REPAS } from './schema.js';
 import {
   esc, icon, toast, openSheet, confirmBox, formData, num, isoDate, formatMinutes,
   resizeImage, addDays, formatShortDate, parseDate
-} from '../utils.js';
-import { photo, recipeCard, stars, emptyState, actionMenu, setBusy } from '../ui.js';
-import { formatIngredient, parseIngredientsText, norm } from '../units.js';
-import { recipeNutrition, macroSplit, donutSVG } from '../nutrition.js';
-import { parseRecipeText, fromImported } from '../parser.js';
-import { importFromUrl, uploadPhoto, isConfigured } from '../sync.js';
-import { buildList, recipeNeeds, addToList } from '../shopping.js';
+} from './utils.js';
+import { photo, recipeCard, stars, emptyState, actionMenu, setBusy } from './ui.js';
+import { formatIngredient, parseIngredientsText, norm } from './units.js';
+import { recipeNutrition, macroSplit, donutSVG } from './nutrition.js';
+import { parseRecipeText, fromImported } from './parser.js';
+import { importFromUrl, uploadPhoto, isConfigured } from './sync.js';
+import { buildList, recipeNeeds, addToList } from './shopping.js';
 import { editIngredientRef } from './ingredient-ref.js';
 
 // =====================================================================

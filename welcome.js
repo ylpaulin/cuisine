@@ -1,9 +1,9 @@
 // Premier lancement : connexion à Google Sheets puis choix du profil (qui utilise cet appareil)
 
-import { store, settings, saveSettings } from '../db.js';
-import { testConnection, sync } from '../sync.js';
-import { esc, icon, toast, uid } from '../utils.js';
-import { setBusy } from '../ui.js';
+import { store, settings, saveSettings } from './db.js';
+import { testConnection, sync } from './sync.js';
+import { esc, icon, toast, uid } from './utils.js';
+import { setBusy } from './ui.js';
 
 export const EMOJIS = ['👩', '👨', '👩‍🍳', '👨‍🍳', '🧑', '👧', '👦', '🦊', '🐻', '🌻', '🍓', '🥑'];
 const COLORS = ['#2D7A5A', '#E2643A', '#4F86C6', '#B05FBF', '#C98A10', '#3AA6A0'];
@@ -65,7 +65,7 @@ export default {
     const stepConnect = () => {
       el.innerHTML = `
         <div class="welcome">
-          <img class="logo" src="./icons/icon-192.png" alt="">
+          <img class="logo" src="./icon-192.png" alt="">
           <h2>Cuisine familiale</h2>
           <p class="center muted">Recettes, menus, stock et courses, partagés en famille.</p>
           <section class="card" style="margin-top:22px">

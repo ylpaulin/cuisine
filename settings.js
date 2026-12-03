@@ -1,10 +1,10 @@
 // Réglages : connexion Google Sheets, partage de la configuration, profil, préférences, sauvegarde
 
-import { store, settings, saveSettings } from '../db.js';
-import { TABLES } from '../schema.js';
-import { testConnection, sync, status, isConfigured } from '../sync.js';
-import { esc, icon, toast, openSheet, confirmBox, num, formData } from '../utils.js';
-import { setBusy } from '../ui.js';
+import { store, settings, saveSettings } from './db.js';
+import { TABLES } from './schema.js';
+import { testConnection, sync, status, isConfigured } from './sync.js';
+import { esc, icon, toast, openSheet, confirmBox, num, formData } from './utils.js';
+import { setBusy } from './ui.js';
 import { profileForm } from './welcome.js';
 
 const VERSION = '1.0.0';

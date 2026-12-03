@@ -1,7 +1,7 @@
 // Suggestions anti-gaspillage et statistiques du tableau de bord familial.
 
 import { store } from './db.js';
-import { IDEES } from './data/aliments.js';
+import { IDEES } from './aliments.js';
 import { lookup, canonicalKey, recipeNutrition, macroSplit } from './nutrition.js';
 import { isoDate, addDays, daysBetween, parseDate } from './utils.js';
 import { norm } from './units.js';

@@ -1,12 +1,12 @@
 // Historique : menus précédents, anciennes listes de courses, produits consommés / jetés
 
-import { store } from '../db.js';
-import { REPAS } from '../schema.js';
-import { esc, isoDate, startOfWeek, addDays, parseDate, formatShortDate, formatWeekday, confirmBox, toast } from '../utils.js';
-import { emptyState } from '../ui.js';
-import { formatQty } from '../units.js';
-import { addToList } from '../shopping.js';
-import { lookup } from '../nutrition.js';
+import { store } from './db.js';
+import { REPAS } from './schema.js';
+import { esc, isoDate, startOfWeek, addDays, parseDate, formatShortDate, formatWeekday, confirmBox, toast } from './utils.js';
+import { emptyState } from './ui.js';
+import { formatQty } from './units.js';
+import { addToList } from './shopping.js';
+import { lookup } from './nutrition.js';
 
 let tab = 'menus';
 

@@ -23,55 +23,37 @@
 | Google Sheets | Base de données lisible et modifiable à la main | 0 € (compte Gmail) | Export possible à tout moment (xlsx, csv) + sauvegarde JSON intégrée |
 | Google Apps Script | « Serveur » : synchronisation, import d'URL, photos | 0 € | Service Google existant depuis 2009 ; quotas gratuits largement suffisants pour un foyer |
 | Open Food Facts | Produits, Nutri-Score, valeurs nutritionnelles | 0 € (base libre ODbL) | Projet associatif ; l'appli fonctionne sans (saisie manuelle, base intégrée) |
-| html5-qrcode | Scan sur iPhone/Firefox (Android utilise le détecteur natif) | 0 € (Apache 2.0) | Chargée à la demande ; copie locale possible dans `/vendor` |
+| html5-qrcode | Scan sur iPhone/Firefox (Android utilise le détecteur natif) | 0 € (Apache 2.0) | Chargée à la demande ; copie locale possible (`html5-qrcode.min.js` à la racine) |
 
 Aucun framework, aucune étape de compilation, aucune dépendance npm : les fichiers sont servis tels quels.
 
-## Organisation des dossiers
+## Organisation des fichiers
 
-```
-cuisine-familiale/
-├── index.html               Coquille de l'application (barre de navigation, zone d'affichage)
-├── manifest.webmanifest     Manifest PWA (nom, icônes, raccourcis, partage Android)
-├── sw.js                    Service worker (hors ligne, cache des photos)
-├── .nojekyll                Indique à GitHub Pages de servir les fichiers tels quels
-├── css/app.css              Styles (mobile d'abord, thème clair/sombre)
-├── icons/                   Icônes de l'application (PNG + SVG)
-├── vendor/                  (optionnel) copie locale de la bibliothèque de scan
-├── js/
-│   ├── app.js               Démarrage, navigation (routeur #/…), pastille de synchro, mises à jour
-│   ├── db.js                Stockage local IndexedDB + cache mémoire + file d'attente + réglages
-│   ├── sync.js              Synchronisation avec Apps Script, import d'URL, envoi de photos
-│   ├── schema.js            Tables, champs, catégories, zones, conversions Sheets <-> JS
-│   ├── units.js             Lecture des quantités ("500 g de…"), unités, fusion des doublons
-│   ├── parser.js            Analyse d'une recette collée en texte / importée d'un site
-│   ├── nutrition.js         Référentiel aliments, conversion en grammes, calcul nutritionnel
-│   ├── off.js               Client Open Food Facts (code-barres, recherche)
-│   ├── scanner.js           Caméra + lecture de codes-barres
-│   ├── shopping.js          Liste depuis le menu, déduction du stock, fin des courses
-│   ├── insights.js          Suggestions anti-gaspillage, statistiques du tableau de bord
-│   ├── ui.js                Composants partagés (cartes, étoiles, sélecteur de recette…)
-│   ├── utils.js             Dates, icônes, fenêtres, notifications
-│   ├── data/aliments.js     Base intégrée (~110 aliments : nutrition, rayon, poids/pièce) + idées
-│   └── views/               Un fichier par écran
-│       ├── home.js          Accueil + tableau de bord familial
-│       ├── recipes.js       Liste, fiche, formulaire, import
-│       ├── planner.js       Menu de la semaine
-│       ├── courses.js       Liste de courses
-│       ├── stock.js         Stock (placard / frigo / congélateur)
-│       ├── product.js       Fiche d'un produit scanné
-│       ├── suggestions.js   « Que cuisiner avec mon stock ? »
-│       ├── history.js       Menus, listes et produits passés
-│       ├── ingredient-ref.js Fiche nutritionnelle d'un ingrédient
-│       ├── settings.js      Réglages
-│       └── welcome.js       Premier lancement
-├── apps-script/
-│   ├── Code.gs              Code à coller dans Apps Script
-│   └── appsscript.json      Manifest Apps Script (facultatif)
-└── docs/
-    ├── GUIDE-INSTALLATION.md
-    └── ARCHITECTURE.md
-```
+Tous les fichiers sont à la racine du dépôt (aucun sous-dossier) : c'est plus simple à déposer sur GitHub, y compris depuis un téléphone.
+
+| Fichiers | Rôle |
+|---|---|
+| `index.html` | Coquille de l'application (navigation, zone d'affichage) |
+| `manifest.webmanifest` | Manifest PWA (nom, icônes, raccourcis, partage Android) |
+| `sw.js` | Service worker (hors ligne, cache des photos) |
+| `app.css` | Styles (mobile d'abord, thème clair/sombre) |
+| `icon-*.png`, `apple-touch-icon.png`, `favicon.svg` | Icônes |
+| `app.js` | Démarrage, navigation (routeur #/…), pastille de synchro, mises à jour |
+| `db.js` | Stockage local IndexedDB + cache mémoire + file d'attente + réglages |
+| `sync.js` | Synchronisation avec Apps Script, import d'URL, envoi de photos |
+| `schema.js` | Tables, champs, catégories, zones, conversions Sheets <-> JS |
+| `units.js` | Lecture des quantités (« 500 g de… »), unités, fusion des doublons |
+| `parser.js` | Analyse d'une recette collée en texte / importée d'un site |
+| `nutrition.js` | Référentiel aliments, conversion en grammes, calcul nutritionnel |
+| `aliments.js` | Base intégrée (~110 aliments : nutrition, rayon, poids/pièce) + idées de recettes |
+| `off.js` | Client Open Food Facts (code-barres, recherche) |
+| `scanner.js` | Caméra + lecture de codes-barres |
+| `shopping.js` | Liste depuis le menu, déduction du stock, fin des courses |
+| `insights.js` | Suggestions anti-gaspillage, statistiques du tableau de bord |
+| `ui.js`, `utils.js` | Composants et outils partagés |
+| `home.js`, `recipes.js`, `planner.js`, `courses.js`, `stock.js`, `product.js`, `suggestions.js`, `history.js`, `ingredient-ref.js`, `settings.js`, `welcome.js` | Un fichier par écran |
+| `Code.gs`, `appsscript.json` | Code à coller dans Apps Script (non utilisés par le site lui-même) |
+| `GUIDE-INSTALLATION.md`, `ARCHITECTURE.md`, `README.md`, `LISEZMOI.txt` | Documentation |
 
 ## Schéma Google Sheets
 
@@ -109,7 +91,7 @@ Unités reconnues : `g kg mg ml cl dl l cs cc pincee gousse tranche sachet boite
 
 ### Ingrédients (référentiel personnalisé)
 `nom, rayon, kcal, proteines, glucides, lipides, fibres, sel` (pour 100 g), `poidsUnite` (g par pièce), `densite` (g/ml), `codeBarres, marque, source` (perso / openfoodfacts).
-Complète et remplace, au besoin, la base intégrée `js/data/aliments.js`.
+Complète et remplace, au besoin, la base intégrée `aliments.js`.
 
 ### Menus
 `date` (AAAA-MM-JJ), `repas` (dejeuner/diner), `recetteId`, `libelle` (texte libre : « Restes », « Restaurant »), `portions`.
@@ -162,7 +144,7 @@ Limite assumée : si un site bloque les robots ou change de format, l'import par
 ## Scan de codes-barres
 
 1. **Détecteur natif `BarcodeDetector`** (Chrome/Edge Android, ChromeOS…) : rapide, sans bibliothèque.
-2. Sinon (**iPhone/Safari**, Firefox) : bibliothèque libre **html5-qrcode**, chargée seulement au premier scan, depuis `vendor/` si vous l'y avez copiée, sinon depuis le CDN gratuit unpkg ; ensuite mise en cache par le service worker.
+2. Sinon (**iPhone/Safari**, Firefox) : bibliothèque libre **html5-qrcode**, chargée seulement au premier scan, depuis le dépôt si vous y avez déposé `html5-qrcode.min.js`, sinon depuis le CDN gratuit unpkg ; ensuite mise en cache par le service worker.
 3. Toujours : **saisie manuelle** du code.
 
 Le code est ensuite recherché dans Open Food Facts (`/api/v2/product/{code}.json`) : nom, marque, photo, Nutri-Score, kcal, protéines, glucides, lipides, fibres, sel, allergènes. Le produit peut être ajouté au stock, à la liste de courses ou à une recette (ses valeurs nutritionnelles alimentent alors l'onglet Ingrédients).

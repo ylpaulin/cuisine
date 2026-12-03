@@ -1,13 +1,13 @@
 // Menu de la semaine : lundi -> dimanche, déjeuner et dîner
 
-import { store, settings } from '../db.js';
-import { REPAS } from '../schema.js';
+import { store, settings } from './db.js';
+import { REPAS } from './schema.js';
 import {
   esc, icon, toast, openSheet, confirmBox, isoDate, addDays, startOfWeek, parseDate,
   formatShortDate, formatWeekday, num, formData
-} from '../utils.js';
-import { pickRecipe, actionMenu } from '../ui.js';
-import { menuNeeds, buildList, replaceGenerated } from '../shopping.js';
+} from './utils.js';
+import { pickRecipe, actionMenu } from './ui.js';
+import { menuNeeds, buildList, replaceGenerated } from './shopping.js';
 
 let weekStart = startOfWeek();
 
